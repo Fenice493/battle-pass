@@ -1,0 +1,30 @@
+name: Build Jar
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Imposta Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Dai permessi a Gradle
+        run: chmod +x gradlew
+
+      - name: Compila il plugin
+        run: ./gradlew build
+
+      - name: Carica il file JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: BattlePass-Plugin
+          path: build/libs/*.jar
